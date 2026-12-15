@@ -1247,17 +1247,16 @@
                 }
             }
         }
-
+        
+        const WORKER_URL = "https://workers.dev"; // Ganti dengan URL Worker barumu
+        
         function getActiveApiKey() {
-            return DEFAULT_GEMINI_API_KEY ? DEFAULT_GEMINI_API_KEY.trim() : "";
+            return "USING_WORKER"; // Supaya pengecekan di renderDashboard tetap menganggap key aktif
         }
-
+        
         function getGeminiEndpoint() {
-            const apiKey = getActiveApiKey();
-            if (!apiKey) return null;
-            return `https://nutriscan-proxy.zamfour5.workers.dev/`;
+            return WORKER_URL;
         }
-
         function getSimulatedFoodResult() {
             const samples = [
                 {
